@@ -1,16 +1,28 @@
+<div align="center">
+
 # 反诈大字报 📰 · 拦一下
 
-> 输入爸妈正在买的东西，十秒生成一张"骗子风格"的反诈大字报——但每一条内容都是可查证的真实判决。
+**输入爸妈正在买的东西，十秒生成一张"骗子风格"的反诈大字报——但每一条内容都是可查证的真实判决。**
 
-**在线体验**：[zhuxian518.github.io/fanzha-dazibao](https://zhuxian518.github.io/fanzha-dazibao/)
+[![License](https://img.shields.io/badge/license-未提供-lightgrey)](#license)
+[![GitHub Pages](https://img.shields.io/badge/在线体验-GitHub%20Pages-3B6D11)](https://zhuxian518.github.io/fanzha-dazibao/)
+
+[**在线体验**](https://zhuxian518.github.io/fanzha-dazibao/) · [怎么用](#怎么用) · [设计思想](#设计思想) · [本地运行](#本地运行)
+
+</div>
 
 一个面向家庭反诈教育的纯前端工具：子女远程帮爸妈鉴别"量子床垫""免费领鸡蛋""稳赚不赔的养老项目"时，最难的从来不是讲道理，而是**让对方信**。这个工具把权威反诈信息翻译成爸妈最熟悉的视觉语言——街头巷尾那种高音喇叭大字报——用骗子熟悉的形式，讲反诈的实锤。
 
 **1024 造物挑战参赛作品 · 由 WorkBuddy AI 搭档全程协作开发**
 
----
+<p align="center">
+  <img src="preview-blackgold.png" width="240" alt="黑金通告版大字报">
+  <img src="preview-redburst-cn.png" width="240" alt="红色爆炸版大字报">
+  <img src="preview-notice.png" width="240" alt="警方提示版大字报">
+</p>
+<p align="center"><em>三种版式实际生成效果</em></p>
 
-## ✨ 怎么用
+## 怎么用
 
 1. 输入或选择爸妈正在接触的可疑东西（如"量子床垫""收藏品回收购"）
 2. 引擎模糊匹配 36 个预置场景的关键词库
@@ -18,7 +30,7 @@
 4. 未命中 → 降级兜底卡：通用反诈提醒 + 自查清单，绝不编造
 5. 保存图片发家庭群，或生成"自查清单"给爸妈对照
 
-## 🧭 设计思想
+## 设计思想
 
 **「实锤分级」是本工具的命门**：
 
@@ -31,13 +43,6 @@
 
 **「旧设备优先」**：目标场景是子女把生成图发到家庭群，爸妈用旧手机点开。零依赖、零网络请求、Canvas 纯本地生成，任何 WebView 都能跑。
 
-## 🛠️ 技术栈
-
-- **零依赖四文件**：`index.html`（入口）/ `data.js`（实锤弹药库）/ `templates.js`（6 套 Canvas 版式）/ `app.js`（匹配引擎+渲染管线）
-- **Canvas 2D 生成**：750×1056 逻辑尺寸导出 @2x；避头尾换行、爆炸贴、价格爆炸标签等 9 个共用绘制原语
-- **匹配引擎**：exact + fuzzy 双层关键词，命中场景后按 `verified/level` 过滤证据
-- **localStorage**：仅记录生成次数，无个人信息
-
 ### 数据可信度纪律
 
 | 字段 | 含义 |
@@ -48,18 +53,25 @@
 
 证据检索入口内置于页内（如国家药监局数据查询页），方便用户自行延伸核验。
 
-## 📋 六套版式
+## 六套版式
 
 黑金通告版 / 红色爆炸版 / 神医圣手版 / 警方提示版（不仿徽记）/ 惊爆价格版 / 兜底白卡——每版式配多文案变体，同一场景可循环换风格发家庭群而不重样。
 
-## 🚀 本地运行
+## 本地运行
 
 ```bash
 python3 -m http.server 8080
 # 打开 http://localhost:8080
 ```
 
-## 📁 目录结构
+## 技术栈
+
+- **零依赖四文件**：`index.html`（入口）/ `data.js`（实锤弹药库）/ `templates.js`（6 套 Canvas 版式）/ `app.js`（匹配引擎+渲染管线）
+- **Canvas 2D 生成**：750×1056 逻辑尺寸导出 @2x；避头尾换行、爆炸贴、价格爆炸标签等 9 个共用绘制原语
+- **匹配引擎**：exact + fuzzy 双层关键词，命中场景后按 `verified/level` 过滤证据
+- **localStorage**：仅记录生成次数，无个人信息
+
+## 目录结构
 
 ```
 ├── index.html      # 入口
@@ -69,10 +81,10 @@ python3 -m http.server 8080
 └── preview-*.png   # 各版式预览图
 ```
 
-## 🔒 隐私
+## 隐私
 
 零网络请求、零账号、零上传。输入的关键词只在本地内存中匹配，不存储、不上报。
 
-## 📄 License
+## License
 
-MIT
+原 README 声明 MIT，但仓库未附 LICENSE 文件，授权文本尚不完整；复用前请向维护者确认。
